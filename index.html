@@ -353,9 +353,9 @@ kbd{font-family:var(--mono);font-size:.75rem;padding:2px 6px;border-radius:5px;b
       </div>
     </div>
     <div class="stats">
-      <div class="stat reveal"><b data-count="13">0</b><span>projetos criados</span></div>
+      <div class="stat reveal"><b data-count="14">0</b><span>projetos criados</span></div>
       <div class="stat reveal"><b data-count="2">0</b><span>sistemas prontos e em uso todo dia</span></div>
-      <div class="stat reveal"><b data-count="11">0</b><span>projetos em desenvolvimento</span></div>
+      <div class="stat reveal"><b data-count="12">0</b><span>projetos em desenvolvimento</span></div>
       <div class="stat reveal"><b data-count="9" data-suffix="+">0</b><span>versões grandes do sistema do cliente</span></div>
     </div>
   </div>
@@ -547,6 +547,16 @@ const PROJECTS_RAW = [
     built:'Sistema no navegador com banco de dados próprio.',
     story:'Projeto em dupla com o Gabriel. A ideia e o conhecimento da fábrica são dele: ele é o motor. Eu cuidei da casca: telas, cliques e como cada coisa acontece.',
     sketch:'mapa', note:'Ilustração com equipamentos inventados.'
+  },
+  {
+    id:'enciclopedia', name:'Enciclopédia Automotiva', cat:'pessoal', color:'#DC2626', icon:'🚗',
+    status:[['Em desenvolvimento','wait'],['Online','ok']],
+    tagline:'Uma "Wikipédia" de carros e motos, com ficha técnica e história.',
+    problem:'Informação sobre carros fica espalhada em fóruns, revistas e sites cheios de anúncio. Eu queria um lugar só, organizado do jeito que um apaixonado por carro procura.',
+    how:['Você escolhe a marca, depois o modelo, a geração e o ano.','Cada carro tem ficha técnica, história, curiosidades e fotos.','Os dados ficam num painel de administração, onde dá pra cadastrar mais modelos.'],
+    features:['Marca → modelo → geração → ano','Ficha técnica','História e curiosidades','Galeria de fotos','Painel para cadastrar'],
+    built:'Site de um arquivo só, com um painel de dados gratuito por trás. Custo zero.',
+    online:'https://omisael-crypto.github.io/enciclopedia-automotiva/'
   },
   {
     id:'financeiro', name:'Financeiro Inteligente', cat:'pessoal', color:'#E0611F', icon:'💰',
