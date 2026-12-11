@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Resolve Aqui</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--c:#6d28d9;--cl:color-mix(in srgb,var(--c) 12%,white);--ink:#1e293b;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc}
+html,body{background:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-size:15px}
+#app{max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.12)}
+#hd{background:var(--c);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.plan-btn{border:0;border-radius:99px;padding:6px 12px;font-weight:700;font-size:12px;background:#fff;color:var(--c);cursor:pointer}
+.plan-btn.pro{background:#fbbf24;color:#451a03}
+.seg{display:flex;background:rgba(255,255,255,.18);border-radius:10px;padding:3px;margin-top:10px}
+.seg button{flex:1;border:0;background:transparent;color:#fff;padding:7px 4px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--c)}
+.demo{background:#fef3c7;color:#92400e;font-size:11.5px;padding:6px 14px;text-align:center}
+#main{flex:1;padding:14px 14px 90px}
+#nav{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);z-index:5}
+#nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:11px;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+#nav button span{font-size:19px}
+#nav button.on{color:var(--c)}
+h2{font-size:17px;margin:2px 0 10px}
+.sub{color:var(--mut);font-size:13px;margin:-6px 0 12px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;margin-bottom:2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}
+.card.hl{border-color:#fbbf24;box-shadow:0 0 0 2px #fef3c7}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.t{font-weight:700;font-size:15px}
+.m{color:var(--mut);font-size:12.5px;margin-top:2px}
+.price{font-weight:800;font-size:17px;color:var(--c);white-space:nowrap}
+.old{text-decoration:line-through;color:var(--mut);font-size:12px;font-weight:500;margin-right:4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--cl);color:var(--c);margin-right:4px}
+.tag.g{background:#dcfce7;color:#166534}.tag.y{background:#fef3c7;color:#92400e}.tag.r{background:#fee2e2;color:#991b1b}.tag.k{background:#e2e8f0;color:#334155}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;background:var(--c);color:#fff;cursor:pointer;width:100%;margin-top:9px}
+.btn.s{width:auto;margin-top:0;padding:8px 13px;font-size:13px}
+.btn.o{background:#fff;color:var(--c);border:1.5px solid var(--c)}
+.btn.d{background:#fee2e2;color:#991b1b}
+.btn.pro{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#451a03}
+label{display:block;font-size:12.5px;font-weight:700;margin:11px 0 4px;color:#334155}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--c)}
+textarea{min-height:72px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:12px}
+.chk input{width:auto;margin-top:2px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}
+.ad{border:1.5px dashed #cbd5e1;background:#f1f5f9;border-radius:12px;padding:10px 12px;margin-bottom:11px;font-size:12.5px;color:#475569;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ad b{color:#0f172a}.ad a{color:var(--c);font-weight:700;cursor:pointer;white-space:nowrap}
+.lock{opacity:.55}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:800;letter-spacing:3px;text-align:center;background:var(--cl);color:var(--c);border-radius:12px;padding:12px;margin:12px 0}
+.stat{display:flex;gap:9px;margin-bottom:12px}.stat div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--c)}.stat small{color:var(--mut);font-size:11.5px}
+.reset{text-align:center;margin-top:20px;font-size:12px;color:var(--mut)}.reset a{text-decoration:underline;cursor:pointer}
+#sheet{display:none;position:fixed;inset:0;z-index:20}
+#sheet.on{display:block}
+.sh-bg{position:absolute;inset:0;background:rgba(15,23,42,.5)}
+.sh-box{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px 24px;animation:up .22s ease}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.sh-box h3{font-size:18px;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.cmp div{border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px}
+.cmp div.p{border-color:#f59e0b;background:#fffbeb}
+.cmp h4{font-size:13px;margin-bottom:6px}.cmp li{margin:0 0 4px 15px}
+.price-big{font-size:22px;font-weight:800;color:#b45309}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90%;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:500px){#app{margin:18px auto;min-height:calc(100vh - 36px);border-radius:22px;overflow:clip}}
+</style></head>
+<body><script>(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  window.$ = $;
+  window.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  window.money = n => 'R$ ' + Number(n).toFixed(2).replace('.', ',');
+  window.uid = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+  window.val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+  window.checked = id => { const e = document.getElementById(id); return !!(e && e.checked); };
+  window.toast = m => {
+    const t = $('#toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('on'), 2400);
+  };
+  window.sheet = html => { $('#sheet').innerHTML = '<div class="sh-bg" data-act="closeSheet"></div><div class="sh-box">' + html + '</div>'; $('#sheet').classList.add('on'); };
+  window.closeSheet = () => { $('#sheet').classList.remove('on'); $('#sheet').innerHTML = ''; };
+  window.hhmm = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  window.chips = (list, cur, act) => '<div class="chips">' + list.map(c => `<button class="chip ${c === cur ? 'on' : ''}" data-act="${act}" data-v="${esc(c)}">${esc(c)}</button>`).join('') + '</div>';
+  window.ad = (text, who) => window.S.pro ? '' :
+    `<div class="ad"><div><small>ANÚNCIO</small><br><b>${esc(who)}</b> ${esc(text)}</div><a data-act="plan">Remover</a></div>`;
+
+  window.boot = function (cfg) {
+    const KEY = 'proto_' + cfg.key;
+    let S;
+    try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+    if (!S) { S = Object.assign({ role: cfg.roles[0].id, pro: false, filter: 'Todos' }, cfg.seed()); S.tab = cfg.tabs[S.role][0].id; }
+    window.S = S;
+    window.save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+    window.render = () => {
+      document.documentElement.style.setProperty('--c', cfg.color);
+      document.title = cfg.title;
+      const tabs = cfg.tabs[S.role];
+      $('#hd').innerHTML = `<div class="top"><div class="logo">${cfg.icon} ${esc(cfg.title)}</div><button class="plan-btn ${S.pro ? 'pro' : ''}" data-act="plan">${S.pro ? '⭐ Pro ativo' : '⭐ Plano Pro'}</button></div>` +
+        `<div class="seg">${cfg.roles.map(r => `<button class="${r.id === S.role ? 'on' : ''}" data-act="role" data-v="${r.id}">${esc(r.label)}</button>`).join('')}</div>`;
+      $('#nav').innerHTML = tabs.map(t => `<button class="${t.id === S.tab ? 'on' : ''}" data-act="tab" data-v="${t.id}"><span>${t.ic}</span>${esc(t.label)}</button>`).join('');
+      $('#main').innerHTML = (cfg.views[S.tab] || (() => ''))() +
+        `<div class="reset"><a data-act="reset">Reiniciar demonstração</a></div>`;
+    };
+    window.go = t => { S.tab = t; save(); render(); window.scrollTo(0, 0); };
+    window.plan = reason => {
+      const p = cfg.plans;
+      sheet(`<h3>⭐ ${esc(cfg.title)} Pro</h3>` +
+        (reason ? `<p class="m" style="color:#b45309;font-weight:600;margin:2px 0 6px">${esc(reason)}</p>` : '') +
+        `<p class="m">${esc(p.who)}</p>
+        <div class="cmp"><div><h4>Grátis</h4><ul>${p.free.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="p"><h4>⭐ Pro</h4><ul>${p.pro.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+        <div class="price-big">${esc(p.price)}</div><p class="m">Valor de exemplo para a demonstração.</p>` +
+        (S.pro ? `<button class="btn d" data-act="unsub">Cancelar Pro (demo)</button>`
+          : `<button class="btn pro" data-act="sub">Assinar Pro (simulação, sem cobrança)</button>`) +
+        `<button class="btn o" data-act="closeSheet">Fechar</button>`);
+    };
+    const base = {
+      closeSheet: () => closeSheet(),
+      role: (el, d) => { S.role = d.v; S.tab = cfg.tabs[S.role][0].id; save(); render(); },
+      tab: (el, d) => go(d.v),
+      plan: () => plan(),
+      sub: () => { S.pro = true; save(); closeSheet(); render(); toast('Pro ativado (simulação) ⭐'); },
+      unsub: () => { S.pro = false; save(); closeSheet(); render(); toast('Pro cancelado (simulação)'); },
+      reset: () => { if (confirm('Apagar os dados e reiniciar a demonstração?')) { localStorage.removeItem(KEY); location.reload(); } },
+      filter: (el, d) => { S.filter = d.v; save(); render(); }
+    };
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]'); if (!el) return;
+      const name = el.dataset.act, fn = (cfg.acts && cfg.acts[name]) || base[name];
+      if (fn) fn(el, el.dataset);
+    });
+    document.addEventListener('input', e => { if (cfg.onInput) cfg.onInput(e); });
+    document.body.innerHTML ='<div id="app"><div class="demo">PROTÓTIPO DE DEMONSTRAÇÃO · dados fictícios salvos só neste aparelho</div><header id="hd"></header><main id="main"></main><nav id="nav"></nav></div><div id="sheet"></div><div id="toast"></div>';
+    render();
+  };
+})();
+</script><script>const CATS = ['Todos', 'Montagem', 'Compras', 'Retirada', 'Limpeza', 'Reparos', 'Outros'];
+const BAIRROS = ['Centro', 'Jardim Sumaré', 'Ribeirânia', 'Nova Aliança', 'Alto da Boa Vista', 'Jardim Botânico', 'Monte Alegre', 'Jardim Paulista'];
+const FREE_REQ = 3, FREE_OFFERS = 3;
+const FAKE = [
+  { by: 'Marcos Silva', rating: 4.6, verified: false, msg: 'Faço hoje à tarde, levo as ferramentas.' },
+  { by: 'João Montador', rating: 4.9, verified: true, msg: 'Mais de 200 montagens. Garantia no serviço.' }
+];
+
+const offerSort = (a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || a.price - b.price;
+
+boot({
+  key: 'ra', title: 'Resolve Aqui', icon: '🛠️', color: '#ea580c',
+  roles: [{ id: 'cli', label: 'Preciso de ajuda' }, { id: 'pro', label: 'Sou prestador' }],
+  tabs: {
+    cli: [{ id: 'meus', label: 'Meus pedidos', ic: '📋' }, { id: 'novo', label: 'Novo pedido', ic: '➕' }],
+    pro: [{ id: 'abertos', label: 'Pedidos', ic: '🔔' }, { id: 'props', label: 'Minhas propostas', ic: '💼' }]
+  },
+  plans: {
+    who: 'Para quem pede ajuda e para quem presta serviço.',
+    free: ['Pedir até 3 serviços ativos', 'Prestador: 3 propostas por mês', 'Com anúncios'],
+    pro: ['Prestador: propostas ilimitadas', 'Selo ✔ Verificado (sobe na lista)', 'Relatório de ganhos', 'Sem anúncios'],
+    price: 'R$ 24,90/mês'
+  },
+  seed() {
+    return {
+      reqs: [
+        { id: 'r1', mine: true, title: 'Montar guarda-roupa de 6 portas', cat: 'Montagem', desc: 'Já está na caixa, tenho todas as peças.', bairro: 'Jardim Sumaré', budget: 150, status: 'aberto', offers: [{ id: 'o1', ...FAKE[0], price: 90, state: 'aguardando' }, { id: 'o2', ...FAKE[1], price: 120, state: 'aguardando' }] },
+        { id: 'r2', title: 'Buscar encomenda no Centro e levar na Ribeirânia', cat: 'Retirada', desc: 'Caixa pequena, retirada em uma loja.', bairro: 'Centro', budget: 40, status: 'aberto', offers: [] },
+        { id: 'r3', title: 'Trocar chuveiro elétrico', cat: 'Reparos', desc: 'Chuveiro novo já comprado.', bairro: 'Nova Aliança', budget: 80, status: 'aberto', offers: [] },
+        { id: 'r4', title: 'Comprar itens no mercado para idosa', cat: 'Compras', desc: 'Lista de 12 itens, entrega em casa.', bairro: 'Alto da Boa Vista', budget: 50, status: 'aberto', offers: [] },
+        { id: 'r5', title: 'Limpeza pós-obra de apartamento 60 m²', cat: 'Limpeza', desc: 'Apartamento vazio, 2 quartos.', bairro: 'Jardim Botânico', budget: 300, status: 'aberto', offers: [] }
+      ]
+    };
+  },
+  views: {
+    meus() {
+      const mine = S.reqs.filter(r => r.mine);
+      return '<h2>Meus pedidos</h2>' + ad('Frete e mudanças com 10% off.', 'Carretos RP') +
+        (mine.length ? mine.map(r => {
+          const offers = r.offers.slice().sort(offerSort);
+          return `<div class="card"><div class="row"><div><div class="t">${esc(r.title)}</div><div class="m">${esc(r.cat)} · ${esc(r.bairro)}${r.budget ? ' · até ' + money(r.budget) : ''}</div></div><span class="tag ${r.status === 'fechado' ? 'g' : ''}">${r.status === 'fechado' ? 'Fechado' : 'Aberto'}</span></div>
+          ${r.status === 'fechado' ? (() => { const o = r.offers.find(x => x.state === 'aceita'); return `<div class="m" style="margin-top:8px">Contratado: <b>${esc(o.by)}</b> por <b>${money(o.price)}</b></div><button class="btn o" data-act="wa" data-id="${r.id}">Combinar pelo WhatsApp (demo)</button><div class="m" style="margin-top:6px">💡 Pague só depois do serviço concluído.</div>`; })()
+            : offers.length ? offers.map(o => `<div style="border-top:1px solid var(--line);margin-top:9px;padding-top:9px"><div class="row"><div><b>${esc(o.by)}</b> ${o.verified ? '<span class="tag g">✔ Verificado</span>' : ''}<div class="m">★ ${o.rating.toFixed(1).replace('.', ',')} · ${esc(o.msg)}</div></div><div class="price">${money(o.price)}</div></div>
+              <button class="btn s" style="margin-top:7px" data-act="accept" data-r="${r.id}" data-o="${o.id}">Aceitar proposta</button></div>`).join('')
+              : `<div class="m" style="margin-top:8px">Aguardando propostas de prestadores...</div><button class="btn o s" style="margin-top:8px" data-act="simOffers" data-r="${r.id}">Simular propostas (demo)</button>`}
+          <button class="btn d s" style="margin-top:10px" data-act="delReq" data-id="${r.id}">Excluir pedido</button></div>`;
+        }).join('') : '<div class="empty">Você ainda não fez pedidos.<br>Toque em "Novo pedido".</div>');
+    },
+    novo() {
+      return `<h2>Novo pedido</h2><p class="sub">Descreva o que precisa e receba propostas.</p>
+      <label>O que você precisa?</label><input id="f_title" placeholder="Ex.: Montar uma estante">
+      <label>Categoria</label><select id="f_cat">${CATS.slice(1).map(c => `<option>${c}</option>`).join('')}</select>
+      <label>Detalhes</label><textarea id="f_desc" placeholder="Conte o essencial: tamanho, quantidade, prazo..."></textarea>
+      <label>Bairro</label><select id="f_bairro">${BAIRROS.map(b => `<option>${b}</option>`).join('')}</select>
+      <label>Quanto pretende pagar? (opcional)</label><input id="f_budget" type="number" inputmode="decimal" placeholder="100">
+      <button class="btn" data-act="createReq">Publicar pedido</button>`;
+    },
+    abertos() {
+      const list = S.reqs.filter(r => !r.mine && r.status === 'aberto' && (S.filter === 'Todos' || r.cat === S.filter));
+      const sent = S.reqs.reduce((a, r) => a + r.offers.filter(o => o.mine).length, 0);
+      return `<h2>Pedidos perto de você</h2><p class="sub">${S.pro ? 'Propostas ilimitadas (Pro)' : 'Propostas usadas: ' + sent + '/' + FREE_OFFERS}</p>` + chips(CATS, S.filter, 'filter') +
+        ad('Ferramentas com 15% off para prestadores.', 'Ferramentas Ribeirão') +
+        (list.length ? list.map(r => {
+          const my = r.offers.find(o => o.mine);
+          return `<div class="card"><div class="row"><div><div class="t">${esc(r.title)}</div><div class="m">${esc(r.cat)} · ${esc(r.bairro)}</div></div><div class="price">${r.budget ? money(r.budget) : '—'}</div></div>
+          <div class="m" style="margin-top:6px">${esc(r.desc)}</div>
+          ${my ? `<div style="margin-top:8px"><span class="tag g">Proposta enviada: ${money(my.price)}</span></div>` : `<button class="btn" data-act="offer" data-id="${r.id}">Enviar proposta</button>`}</div>`;
+        }).join('') : '<div class="empty">Nenhum pedido nesta categoria.</div>');
+    },
+    props() {
+      const mine = S.reqs.map(r => ({ r, o: r.offers.find(o => o.mine) })).filter(x => x.o);
+      const won = mine.filter(x => x.o.state === 'aceita');
+      return `<h2>Minhas propostas</h2><div class="stat"><div><b>${mine.length}</b><small>enviadas</small></div><div><b>${won.length}</b><small>aceitas</small></div><div><b>${money(won.reduce((a, x) => a + x.o.price, 0))}</b><small>a receber</small></div></div>` +
+        (S.pro ? '<div class="card"><span class="tag g">✔ Verificado</span> <span class="m">Seu perfil aparece primeiro nas propostas.</span></div>' : '<div class="card lock"><div class="t">Selo ✔ Verificado</div><div class="m">Quem tem o selo aparece primeiro para o cliente.</div><button class="btn pro" data-act="plan" data-v="Prestadores Pro aparecem primeiro e enviam propostas sem limite.">Conhecer o Pro</button></div>') +
+        (mine.length ? mine.map(({ r, o }) => `<div class="card"><div class="row"><div><div class="t">${esc(r.title)}</div><div class="m">${esc(r.bairro)} · sua proposta ${money(o.price)}</div></div>
+          <span class="tag ${o.state === 'aceita' ? 'g' : o.state === 'recusada' ? 'r' : 'y'}">${o.state === 'aceita' ? 'Aceita' : o.state === 'recusada' ? 'Recusada' : 'Aguardando'}</span></div>
+          ${o.state === 'aguardando' ? `<button class="btn o s" style="margin-top:9px" data-act="simAccept" data-id="${r.id}">Simular aceite do cliente (demo)</button>` : ''}</div>`).join('')
+          : '<div class="empty">Você ainda não enviou propostas.</div>');
+    }
+  },
+  acts: {
+    plan: (el, d) => plan(d.v || ''),
+    createReq() {
+      if (!S.pro && S.reqs.filter(r => r.mine && r.status === 'aberto').length >= FREE_REQ) return plan('Limite de ' + FREE_REQ + ' pedidos abertos no plano grátis.');
+      const title = val('f_title'); if (!title) return toast('Descreva o que você precisa');
+      S.reqs.unshift({ id: uid(), mine: true, title, cat: val('f_cat'), desc: val('f_desc') || '—', bairro: val('f_bairro'), budget: parseFloat(val('f_budget')) || 0, status: 'aberto', offers: [] });
+      save(); toast('Pedido publicado! 🚀'); go('meus');
+    },
+    delReq(el, d) { S.reqs = S.reqs.filter(r => r.id !== d.id); save(); render(); toast('Pedido excluído'); },
+    simOffers(el, d) {
+      const r = S.reqs.find(x => x.id === d.r), base = r.budget || 100;
+      r.offers = FAKE.map((f, i) => ({ id: uid(), ...f, price: Math.round(base * (i ? 0.85 : 0.65)), state: 'aguardando' })); save(); render(); toast('Chegaram 2 propostas 🔔');
+    },
+    accept(el, d) {
+      const r = S.reqs.find(x => x.id === d.r), o = r.offers.find(x => x.id === d.o);
+      sheet(`<h3>Aceitar proposta?</h3><p class="m"><b>${esc(o.by)}</b> faz por <b>${money(o.price)}</b>.<br>Os outros prestadores serão avisados.</p>
+      <button class="btn" data-act="doAccept" data-r="${r.id}" data-o="${o.id}">Sim, aceitar</button><button class="btn o" data-act="closeSheet">Voltar</button>`);
+    },
+    doAccept(el, d) {
+      const r = S.reqs.find(x => x.id === d.r); r.status = 'fechado';
+      r.offers.forEach(o => o.state = o.id === d.o ? 'aceita' : 'recusada'); save(); closeSheet(); render(); toast('Prestador contratado ✅');
+    },
+    wa() { toast('Na versão real abre o WhatsApp do prestador'); },
+    offer(el, d) {
+      const r = S.reqs.find(x => x.id === d.id);
+      sheet(`<h3>Enviar proposta</h3><p class="m">${esc(r.title)} · ${esc(r.bairro)}${r.budget ? '<br>Cliente pretende pagar até ' + money(r.budget) : ''}</p>
+      <label>Seu preço (R$)</label><input id="f_price" type="number" inputmode="decimal" placeholder="${r.budget || 100}">
+      <label>Mensagem</label><textarea id="f_msg" placeholder="Quando pode fazer, experiência, garantia..."></textarea>
+      <button class="btn" data-act="sendOffer" data-id="${r.id}">Enviar</button><button class="btn o" data-act="closeSheet">Voltar</button>`);
+    },
+    sendOffer(el, d) {
+      const sent = S.reqs.reduce((a, r) => a + r.offers.filter(o => o.mine).length, 0);
+      if (!S.pro && sent >= FREE_OFFERS) { closeSheet(); return plan('Você usou as ' + FREE_OFFERS + ' propostas do plano grátis.'); }
+      const price = parseFloat(val('f_price')); if (!(price > 0)) return toast('Informe seu preço');
+      S.reqs.find(r => r.id === d.id).offers.push({ id: uid(), mine: true, by: 'Você', rating: 4.8, verified: S.pro, msg: val('f_msg') || 'Sem mensagem', price, state: 'aguardando' });
+      save(); closeSheet(); render(); toast('Proposta enviada ✅');
+    },
+    simAccept(el, d) {
+      const r = S.reqs.find(x => x.id === d.id); r.status = 'fechado';
+      r.offers.forEach(o => o.state = o.mine ? 'aceita' : 'recusada'); save(); render(); toast('O cliente aceitou sua proposta! 🎉');
+    }
+  }
+});
+</script></body></html>

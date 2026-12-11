@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Horário Vago</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--c:#6d28d9;--cl:color-mix(in srgb,var(--c) 12%,white);--ink:#1e293b;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc}
+html,body{background:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-size:15px}
+#app{max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.12)}
+#hd{background:var(--c);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.plan-btn{border:0;border-radius:99px;padding:6px 12px;font-weight:700;font-size:12px;background:#fff;color:var(--c);cursor:pointer}
+.plan-btn.pro{background:#fbbf24;color:#451a03}
+.seg{display:flex;background:rgba(255,255,255,.18);border-radius:10px;padding:3px;margin-top:10px}
+.seg button{flex:1;border:0;background:transparent;color:#fff;padding:7px 4px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--c)}
+.demo{background:#fef3c7;color:#92400e;font-size:11.5px;padding:6px 14px;text-align:center}
+#main{flex:1;padding:14px 14px 90px}
+#nav{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);z-index:5}
+#nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:11px;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+#nav button span{font-size:19px}
+#nav button.on{color:var(--c)}
+h2{font-size:17px;margin:2px 0 10px}
+.sub{color:var(--mut);font-size:13px;margin:-6px 0 12px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;margin-bottom:2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}
+.card.hl{border-color:#fbbf24;box-shadow:0 0 0 2px #fef3c7}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.t{font-weight:700;font-size:15px}
+.m{color:var(--mut);font-size:12.5px;margin-top:2px}
+.price{font-weight:800;font-size:17px;color:var(--c);white-space:nowrap}
+.old{text-decoration:line-through;color:var(--mut);font-size:12px;font-weight:500;margin-right:4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--cl);color:var(--c);margin-right:4px}
+.tag.g{background:#dcfce7;color:#166534}.tag.y{background:#fef3c7;color:#92400e}.tag.r{background:#fee2e2;color:#991b1b}.tag.k{background:#e2e8f0;color:#334155}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;background:var(--c);color:#fff;cursor:pointer;width:100%;margin-top:9px}
+.btn.s{width:auto;margin-top:0;padding:8px 13px;font-size:13px}
+.btn.o{background:#fff;color:var(--c);border:1.5px solid var(--c)}
+.btn.d{background:#fee2e2;color:#991b1b}
+.btn.pro{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#451a03}
+label{display:block;font-size:12.5px;font-weight:700;margin:11px 0 4px;color:#334155}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--c)}
+textarea{min-height:72px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:12px}
+.chk input{width:auto;margin-top:2px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}
+.ad{border:1.5px dashed #cbd5e1;background:#f1f5f9;border-radius:12px;padding:10px 12px;margin-bottom:11px;font-size:12.5px;color:#475569;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ad b{color:#0f172a}.ad a{color:var(--c);font-weight:700;cursor:pointer;white-space:nowrap}
+.lock{opacity:.55}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:800;letter-spacing:3px;text-align:center;background:var(--cl);color:var(--c);border-radius:12px;padding:12px;margin:12px 0}
+.stat{display:flex;gap:9px;margin-bottom:12px}.stat div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--c)}.stat small{color:var(--mut);font-size:11.5px}
+.reset{text-align:center;margin-top:20px;font-size:12px;color:var(--mut)}.reset a{text-decoration:underline;cursor:pointer}
+#sheet{display:none;position:fixed;inset:0;z-index:20}
+#sheet.on{display:block}
+.sh-bg{position:absolute;inset:0;background:rgba(15,23,42,.5)}
+.sh-box{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px 24px;animation:up .22s ease}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.sh-box h3{font-size:18px;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.cmp div{border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px}
+.cmp div.p{border-color:#f59e0b;background:#fffbeb}
+.cmp h4{font-size:13px;margin-bottom:6px}.cmp li{margin:0 0 4px 15px}
+.price-big{font-size:22px;font-weight:800;color:#b45309}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90%;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:500px){#app{margin:18px auto;min-height:calc(100vh - 36px);border-radius:22px;overflow:clip}}
+</style></head>
+<body><script>(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  window.$ = $;
+  window.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  window.money = n => 'R$ ' + Number(n).toFixed(2).replace('.', ',');
+  window.uid = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+  window.val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+  window.checked = id => { const e = document.getElementById(id); return !!(e && e.checked); };
+  window.toast = m => {
+    const t = $('#toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('on'), 2400);
+  };
+  window.sheet = html => { $('#sheet').innerHTML = '<div class="sh-bg" data-act="closeSheet"></div><div class="sh-box">' + html + '</div>'; $('#sheet').classList.add('on'); };
+  window.closeSheet = () => { $('#sheet').classList.remove('on'); $('#sheet').innerHTML = ''; };
+  window.hhmm = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  window.chips = (list, cur, act) => '<div class="chips">' + list.map(c => `<button class="chip ${c === cur ? 'on' : ''}" data-act="${act}" data-v="${esc(c)}">${esc(c)}</button>`).join('') + '</div>';
+  window.ad = (text, who) => window.S.pro ? '' :
+    `<div class="ad"><div><small>ANÚNCIO</small><br><b>${esc(who)}</b> ${esc(text)}</div><a data-act="plan">Remover</a></div>`;
+
+  window.boot = function (cfg) {
+    const KEY = 'proto_' + cfg.key;
+    let S;
+    try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+    if (!S) { S = Object.assign({ role: cfg.roles[0].id, pro: false, filter: 'Todos' }, cfg.seed()); S.tab = cfg.tabs[S.role][0].id; }
+    window.S = S;
+    window.save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+    window.render = () => {
+      document.documentElement.style.setProperty('--c', cfg.color);
+      document.title = cfg.title;
+      const tabs = cfg.tabs[S.role];
+      $('#hd').innerHTML = `<div class="top"><div class="logo">${cfg.icon} ${esc(cfg.title)}</div><button class="plan-btn ${S.pro ? 'pro' : ''}" data-act="plan">${S.pro ? '⭐ Pro ativo' : '⭐ Plano Pro'}</button></div>` +
+        `<div class="seg">${cfg.roles.map(r => `<button class="${r.id === S.role ? 'on' : ''}" data-act="role" data-v="${r.id}">${esc(r.label)}</button>`).join('')}</div>`;
+      $('#nav').innerHTML = tabs.map(t => `<button class="${t.id === S.tab ? 'on' : ''}" data-act="tab" data-v="${t.id}"><span>${t.ic}</span>${esc(t.label)}</button>`).join('');
+      $('#main').innerHTML = (cfg.views[S.tab] || (() => ''))() +
+        `<div class="reset"><a data-act="reset">Reiniciar demonstração</a></div>`;
+    };
+    window.go = t => { S.tab = t; save(); render(); window.scrollTo(0, 0); };
+    window.plan = reason => {
+      const p = cfg.plans;
+      sheet(`<h3>⭐ ${esc(cfg.title)} Pro</h3>` +
+        (reason ? `<p class="m" style="color:#b45309;font-weight:600;margin:2px 0 6px">${esc(reason)}</p>` : '') +
+        `<p class="m">${esc(p.who)}</p>
+        <div class="cmp"><div><h4>Grátis</h4><ul>${p.free.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="p"><h4>⭐ Pro</h4><ul>${p.pro.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+        <div class="price-big">${esc(p.price)}</div><p class="m">Valor de exemplo para a demonstração.</p>` +
+        (S.pro ? `<button class="btn d" data-act="unsub">Cancelar Pro (demo)</button>`
+          : `<button class="btn pro" data-act="sub">Assinar Pro (simulação, sem cobrança)</button>`) +
+        `<button class="btn o" data-act="closeSheet">Fechar</button>`);
+    };
+    const base = {
+      closeSheet: () => closeSheet(),
+      role: (el, d) => { S.role = d.v; S.tab = cfg.tabs[S.role][0].id; save(); render(); },
+      tab: (el, d) => go(d.v),
+      plan: () => plan(),
+      sub: () => { S.pro = true; save(); closeSheet(); render(); toast('Pro ativado (simulação) ⭐'); },
+      unsub: () => { S.pro = false; save(); closeSheet(); render(); toast('Pro cancelado (simulação)'); },
+      reset: () => { if (confirm('Apagar os dados e reiniciar a demonstração?')) { localStorage.removeItem(KEY); location.reload(); } },
+      filter: (el, d) => { S.filter = d.v; save(); render(); }
+    };
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]'); if (!el) return;
+      const name = el.dataset.act, fn = (cfg.acts && cfg.acts[name]) || base[name];
+      if (fn) fn(el, el.dataset);
+    });
+    document.addEventListener('input', e => { if (cfg.onInput) cfg.onInput(e); });
+    document.body.innerHTML ='<div id="app"><div class="demo">PROTÓTIPO DE DEMONSTRAÇÃO · dados fictícios salvos só neste aparelho</div><header id="hd"></header><main id="main"></main><nav id="nav"></nav></div><div id="sheet"></div><div id="toast"></div>';
+    render();
+  };
+})();
+</script><script>const CATS = ['Todos', 'Barbearia', 'Salão', 'Tatuagem', 'Massagem', 'Pilates', 'Foto'];
+const NAMES = ['Ana P.', 'Carlos M.', 'Juliana S.', 'Rafael T.', 'Bianca L.'];
+const FREE_LIMIT = 3;
+
+function fmt(at) {
+  const diff = Math.round((at - Date.now()) / 60000);
+  if (diff <= 0) return 'Agora';
+  if (diff < 60) return 'em ' + diff + ' min';
+  const d = new Date(at), t = new Date(), tm = new Date(t.getTime() + 864e5);
+  const pre = d.toDateString() === t.toDateString() ? 'Hoje ' : d.toDateString() === tm.toDateString() ? 'Amanhã ' : '';
+  return pre + hhmm(at);
+}
+const pct = s => Math.round((1 - s.price / s.orig) * 100);
+
+function card(s) {
+  if (s.early && !S.pro) {
+    return `<div class="card lock"><div class="row"><div><div class="t">🔒 Oferta exclusiva Pro</div><div class="m">${esc(s.cat)} · ${esc(s.bairro)} · ${fmt(s.at)}</div></div><span class="tag y">-${pct(s)}%</span></div>
+    <button class="btn pro" data-act="plan" data-v="Assinantes Pro veem as ofertas 30 min antes de todo mundo.">Desbloquear com Pro</button></div>`;
+  }
+  return `<div class="card ${s.star ? 'hl' : ''}">
+    <div class="row"><div><div class="t">${s.star ? '⭐ ' : ''}${esc(s.biz)}</div>
+    <div class="m">${esc(s.service)} · ${esc(s.bairro)}</div></div>
+    <div style="text-align:right"><div class="price"><span class="old">${money(s.orig)}</span>${money(s.price)}</div></div></div>
+    <div style="margin-top:8px"><span class="tag">🕒 ${fmt(s.at)}</span><span class="tag g">-${pct(s)}%</span><span class="tag k">${esc(s.cat)}</span>${s.early ? '<span class="tag y">Pro antecipado</span>' : ''}</div>
+    <button class="btn" data-act="book" data-id="${s.id}">Reservar</button></div>`;
+}
+
+boot({
+  key: 'hv', title: 'Horário Vago', icon: '⏰', color: '#6d28d9',
+  roles: [{ id: 'cli', label: 'Sou cliente' }, { id: 'biz', label: 'Tenho um negócio' }],
+  tabs: {
+    cli: [{ id: 'ofertas', label: 'Ofertas', ic: '🔥' }, { id: 'reservas', label: 'Minhas reservas', ic: '🎟️' }],
+    biz: [{ id: 'meus', label: 'Meus horários', ic: '📅' }, { id: 'publicar', label: 'Publicar', ic: '➕' }]
+  },
+  plans: {
+    who: 'Para clientes e para estabelecimentos.',
+    free: ['Ver e reservar ofertas', 'Negócio: até 3 horários abertos', 'Com anúncios'],
+    pro: ['Ver ofertas 30 min antes', 'Negócio: horários ilimitados', 'Destaque no topo da lista', 'Sem anúncios'],
+    price: 'R$ 29,90/mês'
+  },
+  seed() {
+    const n = Date.now(), m = x => n + x * 60000;
+    return {
+      name: '', res: [], slots: [
+        { id: 'a1', biz: 'Barbearia Dom Corte', cat: 'Barbearia', service: 'Corte + barba', at: m(45), orig: 60, price: 36, bairro: 'Jardim Sumaré', status: 'open' },
+        { id: 'a2', biz: 'Studio Bella Pele', cat: 'Salão', service: 'Escova + hidratação', at: m(95), orig: 90, price: 55, bairro: 'Centro', status: 'open' },
+        { id: 'a3', biz: 'Ink Raiz Tattoo', cat: 'Tatuagem', service: 'Sessão pequena (até 2h)', at: m(150), orig: 300, price: 200, bairro: 'Ribeirânia', status: 'open' },
+        { id: 'a4', biz: 'Espaço Zen', cat: 'Massagem', service: 'Massagem relaxante 50 min', at: m(70), orig: 140, price: 85, bairro: 'Alto da Boa Vista', status: 'open', early: true },
+        { id: 'a5', biz: 'Pilates Corpo & Mente', cat: 'Pilates', service: 'Aula avulsa', at: m(200), orig: 70, price: 42, bairro: 'Nova Aliança', status: 'open' },
+        { id: 'a6', biz: 'Lume Fotografia', cat: 'Foto', service: 'Mini ensaio 30 min', at: m(1500), orig: 250, price: 160, bairro: 'Jardim Paulista', status: 'open' },
+        { id: 'm1', mine: true, biz: 'Meu negócio', cat: 'Barbearia', service: 'Corte masculino', at: m(120), orig: 45, price: 30, bairro: 'Centro', status: 'open' },
+        { id: 'm2', mine: true, biz: 'Meu negócio', cat: 'Barbearia', service: 'Barba', at: m(300), orig: 30, price: 20, bairro: 'Centro', status: 'booked', by: 'Carlos M.' }
+      ]
+    };
+  },
+  views: {
+    ofertas() {
+      const list = S.slots.filter(s => !s.mine && s.status === 'open' && (S.filter === 'Todos' || s.cat === S.filter))
+        .sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0) || a.at - b.at);
+      return '<h2>Horários vagos agora</h2><p class="sub">Ribeirão Preto · ofertas de última hora</p>' +
+        chips(CATS, S.filter, 'filter') + ad('Anuncie sua loja para quem mora em Ribeirão Preto.', 'Espaço publicitário') +
+        (list.length ? list.map(card).join('') : '<div class="empty">Nenhum horário nesta categoria agora.</div>');
+    },
+    reservas() {
+      const mine = S.res.map(r => ({ r, s: S.slots.find(x => x.id === r.slotId) })).filter(x => x.s);
+      return '<h2>Minhas reservas</h2>' + (mine.length ? mine.map(({ r, s }) => `<div class="card">
+        <div class="row"><div><div class="t">${esc(s.biz)}</div><div class="m">${esc(s.service)} · ${esc(s.bairro)}</div></div><div class="price">${money(s.price)}</div></div>
+        <div class="code">${r.code}</div><div class="m" style="text-align:center">${fmt(s.at)} · mostre o código no local</div>
+        <button class="btn d" data-act="cancelRes" data-id="${r.id}">Cancelar reserva</button></div>`).join('')
+        : '<div class="empty">Você ainda não reservou nada.<br>Veja as ofertas na aba Ofertas.</div>');
+    },
+    meus() {
+      const mine = S.slots.filter(s => s.mine), open = mine.filter(s => s.status === 'open').length;
+      return `<h2>Meus horários</h2><div class="stat"><div><b>${open}${S.pro ? '' : '/' + FREE_LIMIT}</b><small>abertos</small></div><div><b>${mine.filter(s => s.status === 'booked').length}</b><small>reservados</small></div><div><b>${money(mine.filter(s => s.status === 'booked').reduce((a, s) => a + s.price, 0))}</b><small>faturado</small></div></div>` +
+        ad('Alcance mais clientes no bairro.', 'Dica') +
+        mine.map(s => `<div class="card ${s.star ? 'hl' : ''}"><div class="row"><div><div class="t">${s.star ? '⭐ ' : ''}${esc(s.service)}</div><div class="m">${fmt(s.at)} · ${money(s.orig)} → ${money(s.price)}</div></div>
+        <span class="tag ${s.status === 'booked' ? 'g' : ''}">${s.status === 'booked' ? 'Reservado' : 'Aberto'}</span></div>
+        ${s.status === 'booked' ? `<div class="m" style="margin-top:6px">Cliente: <b>${esc(s.by)}</b></div>` :
+          `<div style="display:flex;gap:8px;margin-top:9px"><button class="btn o s" data-act="simBook" data-id="${s.id}">Simular reserva (demo)</button><button class="btn d s" data-act="del" data-id="${s.id}">Excluir</button></div>`}</div>`).join('') +
+        (mine.length ? '' : '<div class="empty">Publique seu primeiro horário vago.</div>') +
+        (S.pro ? '<div class="card"><div class="t">📈 Relatório Pro</div><div class="m">Horários preenchidos: ' + mine.filter(s => s.status === 'booked').length + ' · Recuperado: ' + money(mine.filter(s => s.status === 'booked').reduce((a, s) => a + s.price, 0)) + '</div></div>' : '');
+    },
+    publicar() {
+      return `<h2>Publicar horário vago</h2><p class="sub">Um cancelamento vira venda em minutos.</p>
+      <label>Serviço</label><input id="f_service" placeholder="Ex.: Corte + barba">
+      <label>Categoria</label><select id="f_cat">${CATS.slice(1).map(c => `<option>${c}</option>`).join('')}</select>
+      <label>Horário (hoje; se já passou, amanhã)</label><input id="f_time" type="time">
+      <label>Preço normal (R$)</label><input id="f_orig" type="number" inputmode="decimal" placeholder="60">
+      <label>Preço promocional (R$)</label><input id="f_price" type="number" inputmode="decimal" placeholder="36">
+      <label class="chk ${S.pro ? '' : 'lock'}"><input id="f_star" type="checkbox" ${S.pro ? '' : 'data-act="plan" data-v="x" disabled'}> ⭐ Destacar no topo da lista ${S.pro ? '' : '(Pro)'}</label>
+      ${S.pro ? '' : '<div class="m" style="margin-top:4px"><a data-act="plan" style="color:var(--c);font-weight:700;cursor:pointer">Ver o que o Pro libera</a></div>'}
+      <button class="btn" data-act="publish">Publicar horário</button>`;
+    }
+  },
+  acts: {
+    plan: (el, d) => plan(d.v && d.v !== 'x' ? d.v : ''),
+    book(el, d) {
+      const s = S.slots.find(x => x.id === d.id);
+      sheet(`<h3>Reservar horário</h3><p class="m">${esc(s.biz)} · ${esc(s.service)}<br>${fmt(s.at)} · <b>${money(s.price)}</b></p>
+      <label>Seu nome</label><input id="f_name" value="${esc(S.name)}" placeholder="Como devemos te chamar?">
+      <label>WhatsApp</label><input id="f_phone" inputmode="tel" placeholder="(16) 99999-0000">
+      <p class="m" style="margin-top:10px">Pagamento no local. Cancelamento grátis até 1h antes.</p>
+      <button class="btn" data-act="confirmBook" data-id="${s.id}">Confirmar reserva</button><button class="btn o" data-act="closeSheet">Voltar</button>`);
+    },
+    confirmBook(el, d) {
+      const name = val('f_name'); if (!name) return toast('Digite seu nome');
+      S.name = name; const s = S.slots.find(x => x.id === d.id); s.status = 'booked'; s.by = name;
+      const r = { id: uid(), slotId: s.id, code: uid() }; S.res.push(r); save();
+      sheet(`<h3>✅ Reserva confirmada!</h3><p class="m">${esc(s.biz)} · ${fmt(s.at)}</p><div class="code">${r.code}</div><p class="m">Mostre este código no local.</p><button class="btn" data-act="closeSheet">Ok</button>`);
+      go('reservas');
+    },
+    cancelRes(el, d) {
+      const r = S.res.find(x => x.id === d.id), s = S.slots.find(x => x.id === r.slotId);
+      if (s) { s.status = 'open'; delete s.by; } S.res = S.res.filter(x => x.id !== d.id); save(); render(); toast('Reserva cancelada');
+    },
+    del(el, d) { S.slots = S.slots.filter(x => x.id !== d.id); save(); render(); toast('Horário excluído'); },
+    simBook(el, d) { const s = S.slots.find(x => x.id === d.id); s.status = 'booked'; s.by = NAMES[Math.floor(Math.random() * NAMES.length)]; save(); render(); toast('Um cliente reservou! 🎉'); },
+    publish() {
+      const open = S.slots.filter(s => s.mine && s.status === 'open').length;
+      if (!S.pro && open >= FREE_LIMIT) return plan('Você atingiu o limite de ' + FREE_LIMIT + ' horários abertos do plano grátis.');
+      const service = val('f_service'), t = val('f_time'), orig = parseFloat(val('f_orig')), price = parseFloat(val('f_price'));
+      if (!service || !t || !(orig > 0) || !(price > 0)) return toast('Preencha todos os campos');
+      if (price >= orig) return toast('O preço promocional deve ser menor que o normal');
+      const [h, m] = t.split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0); if (d.getTime() < Date.now()) d.setDate(d.getDate() + 1);
+      S.slots.push({ id: uid(), mine: true, biz: 'Meu negócio', cat: val('f_cat'), service, at: d.getTime(), orig, price, bairro: 'Centro', status: 'open', star: S.pro && checked('f_star') });
+      save(); toast('Horário publicado! 🚀'); go('meus');
+    }
+  }
+});
+</script></body></html>

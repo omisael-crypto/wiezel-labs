@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minha Vaga</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--c:#6d28d9;--cl:color-mix(in srgb,var(--c) 12%,white);--ink:#1e293b;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc}
+html,body{background:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-size:15px}
+#app{max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.12)}
+#hd{background:var(--c);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.plan-btn{border:0;border-radius:99px;padding:6px 12px;font-weight:700;font-size:12px;background:#fff;color:var(--c);cursor:pointer}
+.plan-btn.pro{background:#fbbf24;color:#451a03}
+.seg{display:flex;background:rgba(255,255,255,.18);border-radius:10px;padding:3px;margin-top:10px}
+.seg button{flex:1;border:0;background:transparent;color:#fff;padding:7px 4px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--c)}
+.demo{background:#fef3c7;color:#92400e;font-size:11.5px;padding:6px 14px;text-align:center}
+#main{flex:1;padding:14px 14px 90px}
+#nav{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);z-index:5}
+#nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:11px;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+#nav button span{font-size:19px}
+#nav button.on{color:var(--c)}
+h2{font-size:17px;margin:2px 0 10px}
+.sub{color:var(--mut);font-size:13px;margin:-6px 0 12px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;margin-bottom:2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}
+.card.hl{border-color:#fbbf24;box-shadow:0 0 0 2px #fef3c7}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.t{font-weight:700;font-size:15px}
+.m{color:var(--mut);font-size:12.5px;margin-top:2px}
+.price{font-weight:800;font-size:17px;color:var(--c);white-space:nowrap}
+.old{text-decoration:line-through;color:var(--mut);font-size:12px;font-weight:500;margin-right:4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--cl);color:var(--c);margin-right:4px}
+.tag.g{background:#dcfce7;color:#166534}.tag.y{background:#fef3c7;color:#92400e}.tag.r{background:#fee2e2;color:#991b1b}.tag.k{background:#e2e8f0;color:#334155}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;background:var(--c);color:#fff;cursor:pointer;width:100%;margin-top:9px}
+.btn.s{width:auto;margin-top:0;padding:8px 13px;font-size:13px}
+.btn.o{background:#fff;color:var(--c);border:1.5px solid var(--c)}
+.btn.d{background:#fee2e2;color:#991b1b}
+.btn.pro{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#451a03}
+label{display:block;font-size:12.5px;font-weight:700;margin:11px 0 4px;color:#334155}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--c)}
+textarea{min-height:72px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:12px}
+.chk input{width:auto;margin-top:2px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}
+.ad{border:1.5px dashed #cbd5e1;background:#f1f5f9;border-radius:12px;padding:10px 12px;margin-bottom:11px;font-size:12.5px;color:#475569;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ad b{color:#0f172a}.ad a{color:var(--c);font-weight:700;cursor:pointer;white-space:nowrap}
+.lock{opacity:.55}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:800;letter-spacing:3px;text-align:center;background:var(--cl);color:var(--c);border-radius:12px;padding:12px;margin:12px 0}
+.stat{display:flex;gap:9px;margin-bottom:12px}.stat div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--c)}.stat small{color:var(--mut);font-size:11.5px}
+.reset{text-align:center;margin-top:20px;font-size:12px;color:var(--mut)}.reset a{text-decoration:underline;cursor:pointer}
+#sheet{display:none;position:fixed;inset:0;z-index:20}
+#sheet.on{display:block}
+.sh-bg{position:absolute;inset:0;background:rgba(15,23,42,.5)}
+.sh-box{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px 24px;animation:up .22s ease}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.sh-box h3{font-size:18px;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.cmp div{border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px}
+.cmp div.p{border-color:#f59e0b;background:#fffbeb}
+.cmp h4{font-size:13px;margin-bottom:6px}.cmp li{margin:0 0 4px 15px}
+.price-big{font-size:22px;font-weight:800;color:#b45309}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90%;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:500px){#app{margin:18px auto;min-height:calc(100vh - 36px);border-radius:22px;overflow:clip}}
+</style></head>
+<body><script>(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  window.$ = $;
+  window.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  window.money = n => 'R$ ' + Number(n).toFixed(2).replace('.', ',');
+  window.uid = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+  window.val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+  window.checked = id => { const e = document.getElementById(id); return !!(e && e.checked); };
+  window.toast = m => {
+    const t = $('#toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('on'), 2400);
+  };
+  window.sheet = html => { $('#sheet').innerHTML = '<div class="sh-bg" data-act="closeSheet"></div><div class="sh-box">' + html + '</div>'; $('#sheet').classList.add('on'); };
+  window.closeSheet = () => { $('#sheet').classList.remove('on'); $('#sheet').innerHTML = ''; };
+  window.hhmm = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  window.chips = (list, cur, act) => '<div class="chips">' + list.map(c => `<button class="chip ${c === cur ? 'on' : ''}" data-act="${act}" data-v="${esc(c)}">${esc(c)}</button>`).join('') + '</div>';
+  window.ad = (text, who) => window.S.pro ? '' :
+    `<div class="ad"><div><small>ANÚNCIO</small><br><b>${esc(who)}</b> ${esc(text)}</div><a data-act="plan">Remover</a></div>`;
+
+  window.boot = function (cfg) {
+    const KEY = 'proto_' + cfg.key;
+    let S;
+    try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+    if (!S) { S = Object.assign({ role: cfg.roles[0].id, pro: false, filter: 'Todos' }, cfg.seed()); S.tab = cfg.tabs[S.role][0].id; }
+    window.S = S;
+    window.save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+    window.render = () => {
+      document.documentElement.style.setProperty('--c', cfg.color);
+      document.title = cfg.title;
+      const tabs = cfg.tabs[S.role];
+      $('#hd').innerHTML = `<div class="top"><div class="logo">${cfg.icon} ${esc(cfg.title)}</div><button class="plan-btn ${S.pro ? 'pro' : ''}" data-act="plan">${S.pro ? '⭐ Pro ativo' : '⭐ Plano Pro'}</button></div>` +
+        `<div class="seg">${cfg.roles.map(r => `<button class="${r.id === S.role ? 'on' : ''}" data-act="role" data-v="${r.id}">${esc(r.label)}</button>`).join('')}</div>`;
+      $('#nav').innerHTML = tabs.map(t => `<button class="${t.id === S.tab ? 'on' : ''}" data-act="tab" data-v="${t.id}"><span>${t.ic}</span>${esc(t.label)}</button>`).join('');
+      $('#main').innerHTML = (cfg.views[S.tab] || (() => ''))() +
+        `<div class="reset"><a data-act="reset">Reiniciar demonstração</a></div>`;
+    };
+    window.go = t => { S.tab = t; save(); render(); window.scrollTo(0, 0); };
+    window.plan = reason => {
+      const p = cfg.plans;
+      sheet(`<h3>⭐ ${esc(cfg.title)} Pro</h3>` +
+        (reason ? `<p class="m" style="color:#b45309;font-weight:600;margin:2px 0 6px">${esc(reason)}</p>` : '') +
+        `<p class="m">${esc(p.who)}</p>
+        <div class="cmp"><div><h4>Grátis</h4><ul>${p.free.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="p"><h4>⭐ Pro</h4><ul>${p.pro.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+        <div class="price-big">${esc(p.price)}</div><p class="m">Valor de exemplo para a demonstração.</p>` +
+        (S.pro ? `<button class="btn d" data-act="unsub">Cancelar Pro (demo)</button>`
+          : `<button class="btn pro" data-act="sub">Assinar Pro (simulação, sem cobrança)</button>`) +
+        `<button class="btn o" data-act="closeSheet">Fechar</button>`);
+    };
+    const base = {
+      closeSheet: () => closeSheet(),
+      role: (el, d) => { S.role = d.v; S.tab = cfg.tabs[S.role][0].id; save(); render(); },
+      tab: (el, d) => go(d.v),
+      plan: () => plan(),
+      sub: () => { S.pro = true; save(); closeSheet(); render(); toast('Pro ativado (simulação) ⭐'); },
+      unsub: () => { S.pro = false; save(); closeSheet(); render(); toast('Pro cancelado (simulação)'); },
+      reset: () => { if (confirm('Apagar os dados e reiniciar a demonstração?')) { localStorage.removeItem(KEY); location.reload(); } },
+      filter: (el, d) => { S.filter = d.v; save(); render(); }
+    };
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]'); if (!el) return;
+      const name = el.dataset.act, fn = (cfg.acts && cfg.acts[name]) || base[name];
+      if (fn) fn(el, el.dataset);
+    });
+    document.addEventListener('input', e => { if (cfg.onInput) cfg.onInput(e); });
+    document.body.innerHTML ='<div id="app"><div class="demo">PROTÓTIPO DE DEMONSTRAÇÃO · dados fictícios salvos só neste aparelho</div><header id="hd"></header><main id="main"></main><nav id="nav"></nav></div><div id="sheet"></div><div id="toast"></div>';
+    render();
+  };
+})();
+</script><script>const TYPES = ['Todos', 'Coberta', 'Descoberta', 'Condomínio'];
+const BAIRROS = ['Centro', 'Jardim Sumaré', 'Ribeirânia', 'Nova Aliança', 'Alto da Boa Vista', 'Jardim Botânico', 'Monte Alegre', 'Jardim Paulista'];
+const FREE_LIMIT = 1;
+const NAMES = ['Fernanda R.', 'Paulo H.', 'Marina C.', 'Diego A.'];
+
+function spotCard(s) {
+  return `<div class="card ${s.star ? 'hl' : ''}">
+    <div class="row"><div><div class="t">${s.star ? '⭐ ' : ''}${esc(s.title)}</div><div class="m">${esc(s.bairro)} · ${s.dist.toFixed(1).replace('.', ',')} km · ${esc(s.hours)}</div></div>
+    <div style="text-align:right"><div class="price">${money(s.ph)}<small style="font-size:11px;color:var(--mut)">/h</small></div><div class="m">${money(s.day)}/dia</div></div></div>
+    <div style="margin-top:8px"><span class="tag">${esc(s.type)}</span><span class="tag y">★ ${s.rating.toFixed(1).replace('.', ',')}</span></div>
+    <button class="btn" data-act="book" data-id="${s.id}">Reservar vaga</button></div>`;
+}
+function total() {
+  const mode = val('f_mode'), q = parseInt(val('f_qty')) || 0, s = S.spots.find(x => x.id === window._sid);
+  return s ? (mode === 'd' ? s.day * q : s.ph * q) : 0;
+}
+
+boot({
+  key: 'mv', title: 'Minha Vaga', icon: '🅿️', color: '#0369a1',
+  roles: [{ id: 'mot', label: 'Preciso de vaga' }, { id: 'dono', label: 'Tenho vaga' }],
+  tabs: {
+    mot: [{ id: 'buscar', label: 'Buscar', ic: '🔎' }, { id: 'reservas', label: 'Reservas', ic: '🎟️' }],
+    dono: [{ id: 'minhas', label: 'Minhas vagas', ic: '🏠' }, { id: 'anunciar', label: 'Anunciar', ic: '➕' }]
+  },
+  plans: {
+    who: 'Para motoristas e para quem aluga vaga.',
+    free: ['Buscar e reservar vagas', 'Dono: 1 vaga anunciada', 'Com anúncios'],
+    pro: ['Dono: vagas ilimitadas', 'Destaque no topo da busca', 'Relatório de ganhos', 'Sem anúncios'],
+    price: 'R$ 19,90/mês'
+  },
+  seed() {
+    return {
+      q: '', bk: [], spots: [
+        { id: 's1', title: 'Garagem coberta perto do Shopping', bairro: 'Jardim Botânico', type: 'Coberta', ph: 8, day: 35, hours: '06h–22h', rating: 4.8, dist: 0.4 },
+        { id: 's2', title: 'Vaga em frente ao Fórum', bairro: 'Centro', type: 'Descoberta', ph: 6, day: 28, hours: '07h–19h', rating: 4.5, dist: 0.9 },
+        { id: 's3', title: 'Garagem de casa, portão automático', bairro: 'Jardim Sumaré', type: 'Coberta', ph: 5, day: 25, hours: '24h', rating: 4.9, dist: 1.6 },
+        { id: 's4', title: 'Vaga perto do campus USP', bairro: 'Monte Alegre', type: 'Descoberta', ph: 4, day: 20, hours: '06h–23h', rating: 4.3, dist: 2.2 },
+        { id: 's5', title: 'Vaga em condomínio comercial', bairro: 'Alto da Boa Vista', type: 'Condomínio', ph: 7, day: 30, hours: '08h–18h', rating: 4.6, dist: 2.8 },
+        { id: 'm1', mine: true, title: 'Minha garagem (portão)', bairro: 'Ribeirânia', type: 'Coberta', ph: 5, day: 25, hours: '08h–20h', rating: 5.0, dist: 0 }
+      ]
+    };
+  },
+  views: {
+    buscar() {
+      const q = (S.q || '').toLowerCase();
+      const list = S.spots.filter(s => !s.mine && (S.filter === 'Todos' || s.type === S.filter) && (!q || (s.bairro + ' ' + s.title).toLowerCase().includes(q)))
+        .sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0) || a.dist - b.dist);
+      return `<h2>Vagas disponíveis</h2><p class="sub">Ribeirão Preto · por hora ou por dia</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px"><input id="q" value="${esc(S.q)}" placeholder="Bairro ou ponto de referência"><button class="btn s" data-act="search">Buscar</button></div>` +
+        chips(TYPES, S.filter, 'filter') + ad('Lavagem de carro com 20% off perto de você.', 'Auto Lav Express') +
+        (list.length ? list.map(spotCard).join('') : '<div class="empty">Nenhuma vaga encontrada.</div>');
+    },
+    reservas() {
+      const mine = S.bk.filter(b => b.drv).map(b => ({ b, s: S.spots.find(x => x.id === b.spotId) })).filter(x => x.s);
+      return '<h2>Minhas reservas</h2>' + (mine.length ? mine.map(({ b, s }) => `<div class="card">
+        <div class="row"><div><div class="t">${esc(s.title)}</div><div class="m">${esc(s.bairro)} · ${b.qty} ${b.mode === 'd' ? 'dia(s)' : 'hora(s)'} · início ${esc(b.start)}</div><div class="m">Placa ${esc(b.plate)}</div></div><div class="price">${money(b.total)}</div></div>
+        <div class="code">${b.code}</div><button class="btn d" data-act="cancelBk" data-id="${b.id}">Cancelar reserva</button></div>`).join('')
+        : '<div class="empty">Nenhuma reserva ainda.<br>Procure uma vaga na aba Buscar.</div>');
+    },
+    minhas() {
+      const mine = S.spots.filter(s => s.mine), bks = S.bk.filter(b => !b.drv && mine.some(s => s.id === b.spotId));
+      const sum = bks.reduce((a, b) => a + b.total, 0);
+      return `<h2>Minhas vagas</h2><div class="stat"><div><b>${mine.length}${S.pro ? '' : '/' + FREE_LIMIT}</b><small>vagas</small></div><div><b>${bks.length}</b><small>reservas</small></div><div><b>${money(sum)}</b><small>a receber</small></div></div>` +
+        ad('Seguro para sua garagem a partir de R$ 9/mês.', 'Seguradora Local') +
+        mine.map(s => `<div class="card ${s.star ? 'hl' : ''}"><div class="row"><div><div class="t">${s.star ? '⭐ ' : ''}${esc(s.title)}</div><div class="m">${esc(s.bairro)} · ${esc(s.type)} · ${esc(s.hours)}</div></div><div class="price">${money(s.ph)}/h</div></div>
+        ${bks.filter(b => b.spotId === s.id).map(b => `<div class="m" style="margin-top:7px">🚗 ${esc(b.by)} · ${b.qty} ${b.mode === 'd' ? 'dia(s)' : 'h'} · início ${esc(b.start)} · <b>${money(b.total)}</b></div>`).join('')}
+        <div style="display:flex;gap:8px;margin-top:9px"><button class="btn o s" data-act="simBk" data-id="${s.id}">Simular reserva (demo)</button><button class="btn d s" data-act="del" data-id="${s.id}">Remover</button></div></div>`).join('') +
+        (mine.length ? '' : '<div class="empty">Anuncie sua primeira vaga.</div>');
+    },
+    anunciar() {
+      return `<h2>Anunciar minha vaga</h2><p class="sub">Ganhe com o espaço que está parado.</p>
+      <label>Título</label><input id="f_title" placeholder="Ex.: Garagem coberta com portão">
+      <label>Bairro</label><select id="f_bairro">${BAIRROS.map(b => `<option>${b}</option>`).join('')}</select>
+      <label>Tipo</label><select id="f_type">${TYPES.slice(1).map(b => `<option>${b}</option>`).join('')}</select>
+      <label>Preço por hora (R$)</label><input id="f_ph" type="number" inputmode="decimal" placeholder="5">
+      <label>Preço por dia (R$)</label><input id="f_day" type="number" inputmode="decimal" placeholder="25">
+      <label>Horário de funcionamento</label><input id="f_hours" placeholder="Ex.: 08h–20h">
+      <label class="chk"><input id="f_ok" type="checkbox"> Confirmo que posso alugar esta vaga (regras do condomínio/imóvel) e sei que a responsabilidade por danos precisa ser combinada.</label>
+      <label class="chk ${S.pro ? '' : 'lock'}"><input id="f_star" type="checkbox" ${S.pro ? '' : 'disabled'}> ⭐ Destacar no topo da busca ${S.pro ? '' : '(Pro)'}</label>
+      ${S.pro ? '' : '<div class="m"><a data-act="plan" style="color:var(--c);font-weight:700;cursor:pointer">Ver o que o Pro libera</a></div>'}
+      <button class="btn" data-act="publish">Publicar vaga</button>`;
+    }
+  },
+  onInput(e) { if ((e.target.id === 'f_qty' || e.target.id === 'f_mode') && $('#tot')) $('#tot').textContent = money(total()); },
+  acts: {
+    search() { S.q = val('q'); save(); render(); },
+    book(el, d) {
+      window._sid = d.id; const s = S.spots.find(x => x.id === d.id);
+      sheet(`<h3>Reservar vaga</h3><p class="m">${esc(s.title)} · ${esc(s.bairro)}<br>${money(s.ph)}/hora · ${money(s.day)}/dia · ${esc(s.hours)}</p>
+      <label>Período</label><select id="f_mode"><option value="h">Por hora</option><option value="d">Por dia</option></select>
+      <label>Quantidade</label><input id="f_qty" type="number" min="1" value="2">
+      <label>Horário de chegada</label><input id="f_start" type="time" value="${hhmm(Date.now() + 3600000)}">
+      <label>Placa do veículo</label><input id="f_plate" placeholder="ABC1D23" maxlength="8">
+      <div class="row" style="margin-top:14px"><b>Total</b><span class="price" id="tot">${money(total())}</span></div>
+      <button class="btn" data-act="confirmBk" data-id="${s.id}">Confirmar reserva</button><button class="btn o" data-act="closeSheet">Voltar</button>`);
+      $('#tot').textContent = money(total());
+    },
+    confirmBk(el, d) {
+      const plate = val('f_plate').toUpperCase(), q = parseInt(val('f_qty')) || 0;
+      if (!plate || q < 1) return toast('Informe a placa e a quantidade');
+      const b = { id: uid(), spotId: d.id, code: uid(), drv: true, mode: val('f_mode'), qty: q, start: val('f_start') || '--:--', plate, total: total(), by: 'Você' };
+      S.bk.push(b); save();
+      sheet(`<h3>✅ Vaga reservada!</h3><p class="m">Mostre este código ao dono da vaga.</p><div class="code">${b.code}</div><div class="row"><b>Total</b><span class="price">${money(b.total)}</span></div><p class="m" style="margin-top:8px">Pagamento combinado no local (demo).</p><button class="btn" data-act="closeSheet">Ok</button>`);
+      go('reservas');
+    },
+    cancelBk(el, d) { S.bk = S.bk.filter(b => b.id !== d.id); save(); render(); toast('Reserva cancelada'); },
+    del(el, d) { S.spots = S.spots.filter(s => s.id !== d.id); S.bk = S.bk.filter(b => b.spotId !== d.id); save(); render(); toast('Vaga removida'); },
+    simBk(el, d) {
+      const q = 1 + Math.floor(Math.random() * 3), s = S.spots.find(x => x.id === d.id);
+      S.bk.push({ id: uid(), spotId: d.id, code: uid(), drv: false, mode: 'h', qty: q, start: hhmm(Date.now() + 3600000), plate: 'XYZ9K88', total: s.ph * q, by: NAMES[Math.floor(Math.random() * NAMES.length)] });
+      save(); render(); toast('Alguém reservou sua vaga! 🎉');
+    },
+    publish() {
+      if (!S.pro && S.spots.filter(s => s.mine).length >= FREE_LIMIT) return plan('O plano grátis permite ' + FREE_LIMIT + ' vaga anunciada.');
+      const title = val('f_title'), ph = parseFloat(val('f_ph')), day = parseFloat(val('f_day'));
+      if (!title || !(ph > 0) || !(day > 0)) return toast('Preencha título e preços');
+      if (!checked('f_ok')) return toast('Confirme a autorização da vaga');
+      S.spots.push({ id: uid(), mine: true, title, bairro: val('f_bairro'), type: val('f_type'), ph, day, hours: val('f_hours') || '24h', rating: 5, dist: 0, star: S.pro && checked('f_star') });
+      save(); toast('Vaga publicada! 🚀'); go('minhas');
+    }
+  }
+});
+</script></body></html>
